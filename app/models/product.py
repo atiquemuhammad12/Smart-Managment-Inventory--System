@@ -5,10 +5,14 @@ Product domain entity.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from app.constants.constants import DATE_FORMAT
+from app.constants.constants import (
+    DATE_FORMAT,
+    LOW_STOCK_THRESHOLD,
+    NEAR_EXPIRY_DAYS,
+)
 from app.exceptions.inventory import (
     InsufficientStockError,
     InvalidProductError,
@@ -54,7 +58,8 @@ class Product:
 
     @property
     def is_low_stock(self) -> bool:
-        return self.quantity <= self.reorder_level
+        """True when stock is at or below the alert threshold (brief: qty <= 5)."""
+        return self.quantity <= LOW_STOCK_THRESHOLD
 
     @property
     def has_expiry(self) -> bool:
@@ -62,10 +67,36 @@ class Product:
 
     @property
     def is_expired(self) -> bool:
+        """True when the expiry date is today or already past (brief: <= today)."""
         if self.expiry_date is None:
             return False
 
-        return self.expiry_date < date.today()
+        return self.expiry_date <= date.today()
+
+    @property
+    def is_near_expiry(self) -> bool:
+        """True when not yet expired but expiring within NEAR_EXPIRY_DAYS."""
+        if self.expiry_date is None:
+            return False
+
+        today = date.today()
+        return today < self.expiry_date <= today + timedelta(days=NEAR_EXPIRY_DAYS)
+
+    @property
+    def status(self) -> str:
+        """
+        Alert status for reports.
+
+        Precedence (most urgent first):
+            EXPIRED > NEAR EXPIRY > LOW STOCK > NORMAL
+        """
+        if self.is_expired:
+            return "EXPIRED"
+        if self.is_near_expiry:
+            return "NEAR EXPIRY"
+        if self.is_low_stock:
+            return "LOW STOCK"
+        return "NORMAL"
 
     @property
     def stock_value(self) -> Decimal:

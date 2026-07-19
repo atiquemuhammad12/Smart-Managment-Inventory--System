@@ -55,3 +55,23 @@ class InventoryService:
             for product in self.repository.get_all()
             if product.is_expired
         ]
+
+    def products_with_alerts(self):
+        """
+        All non-normal products grouped by status.
+
+        Returns a dict: {"EXPIRED": [...], "NEAR EXPIRY": [...], "LOW STOCK": [...]}.
+        Products with status NORMAL are excluded.
+        """
+
+        groups = {
+            "EXPIRED": [],
+            "NEAR EXPIRY": [],
+            "LOW STOCK": [],
+        }
+
+        for product in self.repository.get_all():
+            if product.status in groups:
+                groups[product.status].append(product)
+
+        return groups

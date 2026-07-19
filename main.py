@@ -169,6 +169,23 @@ def show_low_stock(service):
         print(f"{p.product_id}  {p.name}  qty={p.quantity} (reorder at {p.reorder_level})")
 
 
+def show_alerts(service):
+    print("\n--- Product Alerts ---")
+    groups = service.products_with_alerts()
+
+    if not any(groups.values()):
+        print("No alerts. All products are NORMAL.")
+        return
+
+    for status, products in groups.items():
+        if not products:
+            continue
+        print(f"\n[{status}]")
+        for p in products:
+            expiry = p.expiry_date.isoformat() if p.expiry_date else "-"
+            print(f"  {p.product_id}  {p.name:<25} qty={p.quantity:>4}  expiry={expiry}")
+
+
 # ----------------------------------------------------------------------
 # Menu loop
 # ----------------------------------------------------------------------
@@ -180,6 +197,7 @@ MENU = [
     "Delete product",
     "Search products",
     "Show low stock",
+    "Show alerts",
     "Exit",
 ]
 
@@ -213,6 +231,8 @@ def main():
             elif choice == 6:
                 show_low_stock(service)
             elif choice == 7:
+                show_alerts(service)
+            elif choice == 8:
                 print("\nGoodbye!")
                 break
         except InventoryError as error:

@@ -1,1 +1,53 @@
 product_id,name,category,quantity,unit_price,reorder_level,expiry_date
+P000001,Wireless Mouse,Computer Accessories,25,45.90,5,
+P000002,Mechanical Keyboard,Computer Accessories,12,159.00,4,
+P000003,USB-C Hub 7-in-1,Computer Accessories,3,89.50,5,
+P000004,Laptop Stand Aluminium,Computer Accessories,18,75.00,5,
+P000005,HDMI Cable 2m,Computer Accessories,40,19.90,10,
+P000006,Webcam 1080p,Computer Accessories,7,120.00,5,
+P000007,External SSD 1TB,Computer Accessories,5,320.00,4,
+P000008,Cooling Pad,Computer Accessories,9,55.00,5,
+P000009,USB Flash Drive 64GB,Computer Accessories,60,29.90,15,
+P000010,Wireless Headset,Computer Accessories,4,199.00,5,
+P000011,Gel Pen Black,Stationery,150,1.50,30,
+P000012,A4 Notebook 200pg,Stationery,80,6.90,20,
+P000013,Sticky Notes Pack,Stationery,5,4.20,10,
+P000014,Highlighter Set 5pc,Stationery,45,12.00,10,
+P000015,Stapler Heavy Duty,Stationery,22,18.50,5,
+P000016,Correction Tape,Stationery,3,3.80,10,
+P000017,Whiteboard Marker,Stationery,38,2.90,15,
+P000018,File Folder A4,Stationery,120,2.20,25,
+P000019,Scissors 8 inch,Stationery,16,7.50,5,
+P000020,Glue Stick,Stationery,2,2.00,10,
+P000021,Phone Case Clear,Mobile Accessories,55,15.90,10,
+P000022,Screen Protector Glass,Mobile Accessories,70,9.90,15,
+P000023,Fast Charger 33W,Mobile Accessories,30,49.00,8,
+P000024,Power Bank 20000mAh,Mobile Accessories,14,89.00,5,
+P000025,USB-C Cable 1m,Mobile Accessories,90,12.50,20,
+P000026,Phone Ring Holder,Mobile Accessories,4,6.50,10,
+P000027,Car Phone Mount,Mobile Accessories,11,25.00,5,
+P000028,Bluetooth Earbuds,Mobile Accessories,8,129.00,5,
+P000029,Selfie Stick Tripod,Mobile Accessories,6,39.90,5,
+P000030,Micro USB Cable,Mobile Accessories,2,8.90,15,
+P000031,AA Alkaline Battery 4pk,Electronics,50,9.90,15,2026-07-10
+P000032,AAA Alkaline Battery 4pk,Electronics,44,9.90,15,2026-07-25
+P000033,9V Battery,Electronics,20,7.50,8,2026-07-30
+P000034,Button Cell CR2032,Electronics,35,4.50,10,2026-08-01
+P000035,Rechargeable Battery Pack,Electronics,15,35.00,5,2026-12-15
+P000036,LED Desk Lamp,Electronics,10,59.00,5,
+P000037,Extension Cord 3m,Electronics,17,24.90,5,
+P000038,Surge Protector 6-way,Electronics,9,45.00,5,
+P000039,Digital Alarm Clock,Electronics,13,29.90,5,
+P000040,Mini Bluetooth Speaker,Electronics,5,79.00,5,2026-07-15
+P000041,Smart Plug WiFi,Electronics,22,39.00,8,
+P000042,USB Fan Portable,Electronics,3,15.90,5,
+P000043,Earphone Wired,Electronics,48,11.90,15,
+P000044,Memory Card 128GB,Electronics,26,55.00,8,
+P000045,HDMI to VGA Adapter,Electronics,7,32.00,5,
+P000046,Laptop Charger 65W,Computer Accessories,4,89.00,5,
+P000047,Wireless Presenter,Computer Accessories,6,68.00,5,
+P000048,Ink Cartridge Black,Stationery,12,45.00,5,2026-07-05
+P000049,Printer Paper A4 Ream,Stationery,33,14.90,10,
+P000050,Desk Organizer,Stationery,1,22.00,5,
+P000051,Portable HDD 2TB,Computer Accessories,3,410.00,4,
+P000052,Coin Cell CR2025,Electronics,40,3.90,10,2026-07-28

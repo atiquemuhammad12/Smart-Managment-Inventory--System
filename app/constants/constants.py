@@ -34,6 +34,16 @@ PRODUCT_ID_PREFIX = "P"
 PRODUCT_ID_LENGTH = 6
 
 # ==========================
+# Alert Thresholds
+# ==========================
+
+# A product is flagged LOW STOCK when its quantity is at or below this level.
+LOW_STOCK_THRESHOLD = 5
+
+# A product is flagged NEAR EXPIRY when it expires within this many days.
+NEAR_EXPIRY_DAYS = 14
+
+# ==========================
 # Product Categories
 # ==========================
 
