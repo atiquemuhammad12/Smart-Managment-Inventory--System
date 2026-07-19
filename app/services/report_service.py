@@ -4,9 +4,6 @@ Report generation and file export.
 Builds three human-readable reports (Inventory, Sales, Alerts) and exports two
 files using the naming template required by the brief:
 
-    <StudentName>_Inventory_Report (DD.MM.YYYY).txt
-    <StudentName>_Sales History (DD.MM.YYYY).csv
-
 The .txt inventory report contains product records, inventory summary and the
 product status/alerts, so it satisfies the evidence requirement in one file.
 """

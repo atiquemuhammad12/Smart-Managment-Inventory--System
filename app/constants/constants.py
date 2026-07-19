@@ -39,7 +39,7 @@ DATE_FORMAT = "%Y-%m-%d"
 FILENAME_DATE_FORMAT = "%d.%m.%Y"
 
 # Appears in report file names per the brief's template. Change to your name.
-STUDENT_NAME = "StudentName"
+STUDENT_NAME = "Muhammad Atique"
 
 PRODUCT_ID_PREFIX = "P"
 PRODUCT_ID_LENGTH = 6
