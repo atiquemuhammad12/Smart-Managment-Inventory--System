@@ -67,6 +67,13 @@ LOW_STOCK_THRESHOLD = 5
 NEAR_EXPIRY_DAYS = 14
 
 # ==========================
+# Forecasting (Bonus)
+# ==========================
+
+# Number of months to project sales forward.
+FORECAST_MONTHS = 3
+
+# ==========================
 # Product Categories
 # ==========================
 

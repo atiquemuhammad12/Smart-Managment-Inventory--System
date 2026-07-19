@@ -19,6 +19,7 @@ from app.models.category import ProductCategory
 from app.models.product import Product
 from app.repositories.product_repository import ProductRepository
 from app.repositories.sales_repository import SalesRepository
+from app.services.forecast_service import ForecastService
 from app.services.inventory_service import InventoryService
 from app.services.report_service import ReportService
 from app.services.sales_service import SalesService
@@ -271,6 +272,16 @@ def reports_menu(report_service):
         input("\nPress Enter to continue...")
 
 
+def sales_forecast(forecast_service):
+    print("\n--- Sales Forecast (Bonus) ---")
+    print(forecast_service.forecast_report_text())
+
+    answer = input("\nExport this forecast to a file? (y/n): ").strip().lower()
+    if answer == "y":
+        path = forecast_service.export_forecast_report()
+        print(f"Exported: {path}")
+
+
 # ----------------------------------------------------------------------
 # Menu loop
 # ----------------------------------------------------------------------
@@ -286,6 +297,7 @@ MENU = [
     "Record sale",
     "View sales history",
     "Reports",
+    "Sales forecast (bonus)",
     "Exit",
 ]
 
@@ -298,6 +310,7 @@ def main():
     sales_service = SalesService(repository, sales_repository)
 
     report_service = ReportService(service, sales_service)
+    forecast_service = ForecastService(service, sales_service)
 
     while True:
         print("\n===== Smart Inventory System =====")
@@ -332,6 +345,8 @@ def main():
             elif choice == 10:
                 reports_menu(report_service)
             elif choice == 11:
+                sales_forecast(forecast_service)
+            elif choice == 12:
                 print("\nGoodbye!")
                 break
         except InventoryError as error:
