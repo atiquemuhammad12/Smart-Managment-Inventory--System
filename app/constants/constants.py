@@ -16,6 +16,9 @@ PRODUCTS_FILE = DATA_DIR / "products.csv"
 
 TRANSACTIONS_FILE = DATA_DIR / "transactions.csv"
 
+# Generated report files are written here.
+REPORTS_DIR = PROJECT_ROOT / "reports"
+
 # ==========================
 # CSV Configuration
 # ==========================
@@ -31,6 +34,12 @@ PRODUCT_HEADERS = [
 ]
 
 DATE_FORMAT = "%Y-%m-%d"
+
+# Used in exported report file names, e.g. "(19.07.2026)".
+FILENAME_DATE_FORMAT = "%d.%m.%Y"
+
+# Appears in report file names per the brief's template. Change to your name.
+STUDENT_NAME = "StudentName"
 
 PRODUCT_ID_PREFIX = "P"
 PRODUCT_ID_LENGTH = 6

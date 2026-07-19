@@ -1,1 +1,4 @@
 __pycache__/
+
+# Generated report exports (created at runtime for testing evidence)
+reports/

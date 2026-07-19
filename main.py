@@ -20,6 +20,7 @@ from app.models.product import Product
 from app.repositories.product_repository import ProductRepository
 from app.repositories.sales_repository import SalesRepository
 from app.services.inventory_service import InventoryService
+from app.services.report_service import ReportService
 from app.services.sales_service import SalesService
 from app.utils.id_generator import generate_product_id
 
@@ -231,6 +232,45 @@ def view_sales_history(sales_service):
         )
 
 
+REPORT_MENU = [
+    "Inventory report",
+    "Sales report",
+    "Alert report",
+    "Export report files (TXT + CSV)",
+    "Back to main menu",
+]
+
+
+def reports_menu(report_service):
+    while True:
+        print("\n----- Reports -----")
+        for index, label in enumerate(REPORT_MENU, start=1):
+            print(f"  {index}. {label}")
+
+        raw = input("\nSelect a report: ").strip()
+        if not (raw.isdigit() and 1 <= int(raw) <= len(REPORT_MENU)):
+            print(f"Please enter a number between 1 and {len(REPORT_MENU)}.")
+            continue
+        choice = int(raw)
+
+        if choice == 1:
+            print("\n" + report_service.inventory_report_text())
+        elif choice == 2:
+            print("\n" + report_service.sales_report_text())
+        elif choice == 3:
+            print("\n" + report_service.alert_report_text())
+        elif choice == 4:
+            txt_path = report_service.export_inventory_report()
+            csv_path = report_service.export_sales_history()
+            print("\nExported:")
+            print(f"  {txt_path}")
+            print(f"  {csv_path}")
+        elif choice == 5:
+            return
+
+        input("\nPress Enter to continue...")
+
+
 # ----------------------------------------------------------------------
 # Menu loop
 # ----------------------------------------------------------------------
@@ -245,6 +285,7 @@ MENU = [
     "Show alerts",
     "Record sale",
     "View sales history",
+    "Reports",
     "Exit",
 ]
 
@@ -255,6 +296,8 @@ def main():
 
     sales_repository = SalesRepository(TRANSACTIONS_FILE)
     sales_service = SalesService(repository, sales_repository)
+
+    report_service = ReportService(service, sales_service)
 
     while True:
         print("\n===== Smart Inventory System =====")
@@ -287,6 +330,8 @@ def main():
             elif choice == 9:
                 view_sales_history(sales_service)
             elif choice == 10:
+                reports_menu(report_service)
+            elif choice == 11:
                 print("\nGoodbye!")
                 break
         except InventoryError as error:
