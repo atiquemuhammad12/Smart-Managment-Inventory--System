@@ -84,12 +84,13 @@ is ambiguous.
 - [x] Menu option: "Show alerts".
 
 ### 3. Sales / Transactions
-- [ ] `Transaction` model: transaction_id, product_id, product_name, quantity,
+- [x] `Transaction` model: transaction_id, product_id, product_name, quantity,
       date, total_amount (+ `to_dict`/`from_dict`).
-- [ ] `SalesRepository` (CSV, `data/transactions.csv`).
-- [ ] `SalesService.record_sale()`: validate qty, call `product.sell()`,
-      persist updated product AND append the transaction (both, atomically).
-- [ ] Menu options: "Record sale", "View sales history".
+- [x] `SalesRepository` (CSV, `data/transactions.csv`); tolerant of empty file.
+- [x] `SalesService.record_sale()`: validate qty, call `product.sell()`,
+      persist updated product AND append the transaction.
+- [x] `generate_transaction_id` helper (T000001, T000002, ...).
+- [x] Menu options: "Record sale", "View sales history".
 
 ### 4. Reports + file export
 - [ ] `report_service`: Inventory Report, Sales Report, Alert Report.

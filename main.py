@@ -9,12 +9,18 @@ separate menu options as the project grows.
 
 from decimal import Decimal, InvalidOperation
 
-from app.constants.constants import PRODUCT_CATEGORIES, PRODUCTS_FILE
+from app.constants.constants import (
+    PRODUCT_CATEGORIES,
+    PRODUCTS_FILE,
+    TRANSACTIONS_FILE,
+)
 from app.exceptions.inventory import InventoryError
 from app.models.category import ProductCategory
 from app.models.product import Product
 from app.repositories.product_repository import ProductRepository
+from app.repositories.sales_repository import SalesRepository
 from app.services.inventory_service import InventoryService
+from app.services.sales_service import SalesService
 from app.utils.id_generator import generate_product_id
 
 
@@ -186,6 +192,45 @@ def show_alerts(service):
             print(f"  {p.product_id}  {p.name:<25} qty={p.quantity:>4}  expiry={expiry}")
 
 
+def record_sale(inventory_service, sales_service):
+    print("\n--- Record Sale ---")
+    product_id = read_text("Enter product ID to sell")
+    product = inventory_service.get_product(product_id)
+    if product is None:
+        print("Product not found.")
+        return
+
+    print(f"{product.name} - in stock: {product.quantity}, price: {product.price}")
+    quantity = read_int("Quantity to sell", minimum=1)
+
+    transaction = sales_service.record_sale(product_id, quantity)
+    print(
+        f"\nSale recorded: {transaction.transaction_id}  "
+        f"{quantity} x {product.name} = {transaction.total_amount}"
+    )
+    print(f"Remaining stock: {product.quantity - quantity}")
+
+
+def view_sales_history(sales_service):
+    print("\n--- Sales History ---")
+    transactions = sales_service.get_sales_history()
+    if not transactions:
+        print("No sales recorded yet.")
+        return
+
+    header = (
+        f"{'Txn ID':<8} {'Product':<25} {'Qty':>5} "
+        f"{'Date':<12} {'Total':>10}"
+    )
+    print(header)
+    print("-" * len(header))
+    for t in transactions:
+        print(
+            f"{t.transaction_id:<8} {t.product_name:<25} {t.quantity:>5} "
+            f"{t.date.isoformat():<12} {t.total_amount:>10}"
+        )
+
+
 # ----------------------------------------------------------------------
 # Menu loop
 # ----------------------------------------------------------------------
@@ -198,6 +243,8 @@ MENU = [
     "Search products",
     "Show low stock",
     "Show alerts",
+    "Record sale",
+    "View sales history",
     "Exit",
 ]
 
@@ -205,6 +252,9 @@ MENU = [
 def main():
     repository = ProductRepository(PRODUCTS_FILE)
     service = InventoryService(repository)
+
+    sales_repository = SalesRepository(TRANSACTIONS_FILE)
+    sales_service = SalesService(repository, sales_repository)
 
     while True:
         print("\n===== Smart Inventory System =====")
@@ -233,6 +283,10 @@ def main():
             elif choice == 7:
                 show_alerts(service)
             elif choice == 8:
+                record_sale(service, sales_service)
+            elif choice == 9:
+                view_sales_history(sales_service)
+            elif choice == 10:
                 print("\nGoodbye!")
                 break
         except InventoryError as error:

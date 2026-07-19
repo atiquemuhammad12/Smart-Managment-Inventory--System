@@ -14,6 +14,8 @@ DATA_DIR = PROJECT_ROOT / "data"
 
 PRODUCTS_FILE = DATA_DIR / "products.csv"
 
+TRANSACTIONS_FILE = DATA_DIR / "transactions.csv"
+
 # ==========================
 # CSV Configuration
 # ==========================
@@ -32,6 +34,18 @@ DATE_FORMAT = "%Y-%m-%d"
 
 PRODUCT_ID_PREFIX = "P"
 PRODUCT_ID_LENGTH = 6
+
+TRANSACTION_ID_PREFIX = "T"
+TRANSACTION_ID_LENGTH = 6
+
+TRANSACTION_HEADERS = [
+    "transaction_id",
+    "product_id",
+    "product_name",
+    "quantity",
+    "date",
+    "total_amount",
+]
 
 # ==========================
 # Alert Thresholds
